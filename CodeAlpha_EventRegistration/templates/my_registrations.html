@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}My Registrations{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>📋 My Registrations</h1>
+    <a href="/" class="btn btn-outline-primary">← Back to Home</a>
+</div>
+
+{% if registrations %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Registered At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reg in registrations %}
+                <tr>
+                    <td><strong>{{ reg.event.name }}</strong></td>
+                    <td>{{ reg.event.date.strftime('%B %d, %Y') }}</td>
+                    <td>{{ reg.event.location }}</td>
+                    <td>{{ reg.registered_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('cancel_registration', registration_id=reg.id) }}" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to cancel?')">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="text-center">
+        <p class="text-muted">You haven't registered for any events yet.</p>
+        <a href="/events" class="btn btn-primary">Browse Events</a>
+    </div>
+{% endif %}
+{% endblock %}

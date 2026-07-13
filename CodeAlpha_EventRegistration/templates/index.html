@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% block title %}EventHub - Find & Register for Events{% endblock %}
+
+{% block content %}
+
+<!-- ========================================== -->
+<!-- HERO SECTION                              -->
+<!-- ========================================== -->
+<section class="hero-section" style="
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 80px 0;
+    border-radius: 20px;
+    margin-bottom: 50px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+">
+    <div class="container">
+        <h1 style="font-size: 48px; font-weight: 800; margin-bottom: 20px;">
+            <i class="fas fa-calendar-check"></i> Discover Amazing Events
+        </h1>
+        <p style="font-size: 20px; opacity: 0.9; max-width: 600px; margin: 0 auto 30px;">
+            Find and register for the best events in your area. From workshops to hackathons, we've got you covered!
+        </p>
+        <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <a href="/events" class="btn btn-light btn-lg" style="border-radius: 50px; padding: 12px 40px; font-weight: 600;">
+                <i class="fas fa-search"></i> Browse Events
+            </a>
+            <a href="/admin/event/new" class="btn btn-outline-light btn-lg" style="border-radius: 50px; padding: 12px 40px; font-weight: 600;">
+                <i class="fas fa-plus-circle"></i> Create Event
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================== -->
+<!-- FEATURES SECTION                          -->
+<!-- ========================================== -->
+<section class="features-section" style="margin-bottom: 50px;">
+    <div class="container">
+        <h2 style="text-align: center; font-weight: 700; margin-bottom: 40px; color: #1a1a2e;">
+            Why Use EventHub?
+        </h2>
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm" style="border-radius: 15px; transition: transform 0.3s;" 
+                     onmouseover="this.style.transform='translateY(-10px)'" 
+                     onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                        <div style="font-size: 40px; color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h5 class="card-title">Find Events</h5>
+                        <p class="card-text text-muted">Discover events that match your interests and schedule.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm" style="border-radius: 15px; transition: transform 0.3s;"
+                     onmouseover="this.style.transform='translateY(-10px)'" 
+                     onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                        <div style="font-size: 40px; color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <h5 class="card-title">Register Instantly</h5>
+                        <p class="card-text text-muted">Register for events in seconds with just your name and email.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm" style="border-radius: 15px; transition: transform 0.3s;"
+                     onmouseover="this.style.transform='translateY(-10px)'" 
+                     onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                        <div style="font-size: 40px; color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h5 class="card-title">Track Registrations</h5>
+                        <p class="card-text text-muted">View and manage all your event registrations in one place.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 text-center border-0 shadow-sm" style="border-radius: 15px; transition: transform 0.3s;"
+                     onmouseover="this.style.transform='translateY(-10px)'" 
+                     onmouseout="this.style.transform='translateY(0)'">
+                    <div class="card-body">
+                        <div style="font-size: 40px; color: #667eea; margin-bottom: 15px;">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h5 class="card-title">Admin Control</h5>
+                        <p class="card-text text-muted">Admins can create, manage, and monitor events easily.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================== -->
+<!-- UPCOMING EVENTS SECTION                   -->
+<!-- ========================================== -->
+<section class="events-section" style="margin-bottom: 30px;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 style="font-weight: 700; color: #1a1a2e;">
+                <i class="fas fa-calendar-alt" style="color: #667eea;"></i> Upcoming Events
+            </h2>
+            <a href="/events" class="btn btn-outline-primary" style="border-radius: 50px;">
+                View All <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row">
+            {% if events %}
+                {% for event in events %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 border-0 shadow-sm" style="border-radius: 15px; transition: transform 0.3s, box-shadow 0.3s;"
+                         onmouseover="this.style.transform='translateY(-8px)'; this.style.boxShadow='0 15px 40px rgba(0,0,0,0.15)'"
+                         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 5px 20px rgba(0,0,0,0.08)'">
+                        <div class="card-body">
+                            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                                <h5 class="card-title" style="font-weight: 600; color: #1a1a2e;">{{ event.name }}</h5>
+                                {% if event.is_full() %}
+                                    <span class="badge bg-danger">Full</span>
+                                {% else %}
+                                    <span class="badge bg-success">Available</span>
+                                {% endif %}
+                            </div>
+                            <p class="card-text text-muted" style="font-size: 14px;">
+                                {{ event.description[:100] }}{% if event.description|length > 100 %}...{% endif %}
+                            </p>
+                            <div style="font-size: 13px; color: #666; margin: 15px 0;">
+                                <p style="margin: 5px 0;">
+                                    <i class="fas fa-calendar-day" style="color: #667eea; width: 20px;"></i>
+                                    {{ event.date.strftime('%B %d, %Y at %I:%M %p') }}
+                                </p>
+                                <p style="margin: 5px 0;">
+                                    <i class="fas fa-map-marker-alt" style="color: #667eea; width: 20px;"></i>
+                                    {{ event.location }}
+                                </p>
+                                <p style="margin: 5px 0;">
+                                    <i class="fas fa-users" style="color: #667eea; width: 20px;"></i>
+                                    {{ event.registered_count() }}/{{ event.max_participants }} spots filled
+                                </p>
+                            </div>
+                            <a href="{{ url_for('event_detail', event_id=event.id) }}" class="btn btn-primary w-100" style="border-radius: 50px;">
+                                View Details <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12">
+                    <div class="text-center py-5" style="background: #f8f9fa; border-radius: 20px;">
+                        <i class="fas fa-calendar-times" style="font-size: 60px; color: #ccc; margin-bottom: 20px;"></i>
+                        <h4>No Events Scheduled Yet</h4>
+                        <p class="text-muted">Check back later or create an event as an admin!</p>
+                        <a href="/admin/event/new" class="btn btn-primary" style="border-radius: 50px;">
+                            <i class="fas fa-plus-circle"></i> Create First Event
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- ========================================== -->
+<!-- STATS SECTION                             -->
+<!-- ========================================== -->
+<section class="stats-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 20px; padding: 50px 0; margin-top: 30px;">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-3">
+                <h2 style="font-size: 36px; font-weight: 800;">
+                    {{ events|length if events else 0 }}
+                </h2>
+                <p style="opacity: 0.8;">Total Events</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 style="font-size: 36px; font-weight: 800;">
+                    {% set total_regs = 0 %}
+                    {% for event in events %}
+                        {% set total_regs = total_regs + event.registered_count() %}
+                    {% endfor %}
+                    {{ total_regs }}
+                </h2>
+                <p style="opacity: 0.8;">Total Registrations</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 style="font-size: 36px; font-weight: 800;">
+                    {% set available = 0 %}
+                    {% for event in events %}
+                        {% if not event.is_full() %}
+                            {% set available = available + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ available }}
+                </h2>
+                <p style="opacity: 0.8;">Available Events</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 style="font-size: 36px; font-weight: 800;">
+                    {% set full_events = 0 %}
+                    {% for event in events %}
+                        {% if event.is_full() %}
+                            {% set full_events = full_events + 1 %}
+                        {% endif %}
+                    {% endfor %}
+                    {{ full_events }}
+                </h2>
+                <p style="opacity: 0.8;">Full Events</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========================================== -->
+<!-- CTA SECTION                               -->
+<!-- ========================================== -->
+<section class="cta-section" style="text-align: center; padding: 50px 0; margin-top: 30px;">
+    <div class="container">
+        <div style="background: #f8f9fa; border-radius: 20px; padding: 50px 30px;">
+            <h2 style="font-weight: 700; color: #1a1a2e;">Ready to Create Your Own Event?</h2>
+            <p class="text-muted" style="font-size: 18px; max-width: 500px; margin: 15px auto;">
+                Join our community of event organizers. It's free and easy to get started!
+            </p>
+            <a href="/admin/event/new" class="btn btn-primary btn-lg" style="border-radius: 50px; padding: 12px 50px; margin-top: 10px;">
+                <i class="fas fa-plus-circle"></i> Create Event Now
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

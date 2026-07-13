@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrations for {{ event.name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>📋 Registrations for: {{ event.name }}</h1>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">← Back to Dashboard</a>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <p>
+            <strong>📅 Date:</strong> {{ event.date.strftime('%B %d, %Y') }}<br>
+            <strong>📍 Location:</strong> {{ event.location }}<br>
+            <strong>👥 Registered:</strong> {{ event.registered_count() }}/{{ event.max_participants }}
+        </p>
+    </div>
+</div>
+
+{% if registrations %}
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Registered At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reg in registrations %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ reg.attendee_name }}</td>
+                    <td>{{ reg.attendee_email }}</td>
+                    <td>{{ reg.registered_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="text-center">
+        <p class="text-muted">No registrations yet.</p>
+    </div>
+{% endif %}
+{% endblock %}
